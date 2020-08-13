@@ -159,6 +159,7 @@ Creamos una Lista simple, que es un conjunto de nodos colocados en una solo dire
 
 ### Nodo
 Cuenta con un nodo.
+
 `public class NodoListasimple<T> extends Nodo<T>{
 
     private T data;
@@ -215,49 +216,67 @@ Cuenta con un nodo.
 
 ### GetNodo
 `public NodoListasimple<T> getNodo(int pos){
+
         NodoListasimple<T> aux=this.head;
         int cont=0;
         while(aux!=null){
+
             if(cont==pos){
+
                 return aux;
             }
+
             aux=aux.getNext();
             cont++;
         }
+
         return null;
     }`
 
 ### AddFirst
 `public void addFirst(T dato){
+
         if (this.head==null){
+
             this.head= new NodoListasimple<>(dato);
         }
+
         else{
+
             NodoListasimple<T> temp= this.head;
             this.head= new NodoListasimple<>(dato);
             this.head.setNext(temp);
         }
+
         len++;
     }`
 
 ### Remove
 `public void remove(int pos){
+
         if (pos==0){
+
             removeFirst();
         }
+
         if (pos>len){
+
             System.out.println("indice inexistente");
             return;
         }
+
         int cont=1;
         NodoListasimple<T> aux=this.head;
         while (cont<pos){
+
             cont++;
             aux= aux.getNext();
         }
+
         if (aux.getNext().getNext() == null){
             aux.setNext(null);
         }
+
         len--;
     }`
 
