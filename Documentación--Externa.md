@@ -280,9 +280,12 @@ Cuenta con un nodo.
         len--;
     }`
 
-# Algoritmos: Dijktra
+# Descripción detallada de los algoritmos desarrollado:
+## Dijktra
+
 El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que existe para llegar de un nodo A a un nodo B se puede implementar de muchas formas la forma implementada en esta ocasión es generando una Lista con nodos que poseen la información del peso actual (X)y el peso optimo  (Y)
-## pasos:
+
+### Pasos:
 
 ### Crea una lista que cada nodo contiene nodos que cumplen la función de celdas en una Matriz dichos nodos  en "X" se almacenan la suma de pesos actuales y en "Y" el peso optimo 
 
