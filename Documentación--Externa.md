@@ -388,3 +388,9 @@ El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que
             getBestWayAux(maxShellName,Target,shells,Way);           
         }   
     }`
+
+# Problemas encontrados en forma de bugs
+
+## Grafo
+
+Se tuvo problemas a la hora de crear el grafo, ya que la mayoria de los ejemplos de grafos en internet usan 2 Linked List (de Java), entonces tuvimos muchos problemas al adaptar el grafo a nuestras Listas Simples, mayormente con los metodos usados para sacar Datos o información de los nodos del grafo.
