@@ -129,23 +129,108 @@ public Edge<e> getEdge(e Source, e Target){
         return null;  
     }
 `
-El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que existe para llegar de un nodo A a un nodo B se puede implementar de muchas formas la forma implementada en esta ocasión es generando una Lista con nodos que poseen la información del peso actual y el peso optimo  s
+
 # Algoritmos: Dijktra
-Crea una lista 
+El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que existe para llegar de un nodo A a un nodo B se puede implementar de muchas formas la forma implementada en esta ocasión es generando una Lista con nodos que poseen la información del peso actual (X)y el peso optimo  (Y)
+## pasos:
+
+### Crea una lista que cada nodo contiene nodos que cumplen la función de celdas en una Matriz dichos nodos  en "X" se almacenan la suma de pesos actuales y en "Y" el peso optimo 
+
+`
+    public LinkedList<String> getBestWay(String Source,String Target){
+
+        ArrayList<Node<String>> shells = shells();
+        getShell(Source,shells).setX(0);
+        getShell(Source,shells).setY(0);
+        
+        LinkedList<String> Way = new LinkedList<>();
+        Way.add(Source);
+        
+        getBestWayAux(Source,Target,shells,Way);
+        if (Way.getLast().equals(Target)){
+            return Way;
+        }
+        return null;
+        
+    }
+   
+
+`
+### Crea las celdas y las prepara con el nombre y el peso de cada Arista 
+`    public ArrayList<Node<String>> shells(){
+
+        ArrayList<Node<String>> list = new ArrayList<>();
+        for (Node<Users> node: this.graph.getNodeList()){
+            Node<String> gnode = new Node<>();
+            gnode.setLabel(node.getLabel());
+            gnode.setX(null);
+            gnode.setY(null);
+            list.add(gnode);
+            
+        }
+        return list;
+    }`
+
+### Toma el valor de una celda en especifico
+`   public Node<String> getShell(String name, ArrayList<Node<String>> shells ){
+
+        for(Node<String> shell: shells){
+            if (shell.getLabel().equals(name)){
+                return shell;
+            }
+        }
+        return null;
+    }`
+### Actualiza el valor de una celda dependiendo del peso optimo
+`   public void setShellValue(String Source,ArrayList<Edge<String>> nodeEdges,ArrayList<Node<String>> shells){
+
+        
+        for(Edge<String> auxedge: nodeEdges){
+            String auxtarget = auxedge.getConnection(Source);
+            Node<String> shell = getShell(auxtarget,shells);
+            if (shell.getX() == null){
+                int temporalcost =this.getEdgeCost(Source, auxtarget)+ getShell(Source,shells).getX();
+                
+                if (shell.getY()==null){
+                    shell.setY(temporalcost);
+                }
+                else if (temporalcost>shell.getY()){
+                    shell.setY(temporalcost);
+                }                
+            }
+        }
+    }`
+### Toma el Nombre de la menor ruta actual.
+
+`    public String getMinShell(ArrayList<Node<String>> shells){
+
+        int Min = -1;
+        String maxName=" ";
+        for(Node<String> shell: shells){
+            if (shell.getX()==null && shell.getY()!=null && shell.getY()<Min){
+                Min = shell.getY();
+                minName = shell.getLabel();
+            }   
+        }
+        return minName;
+    }`
 
 
-`    public void getBestWayAux(String Source,String Target,ArrayList<Node<String>> shells,LinkedList<String> Way){
+### Ejecuta todos los comandos y construlle la lista con los nodos que conforman la lista de la ruta mas corta de un punta A a B
+`   
+ public void getBestWayAux(String Source,String Target,ArrayList<Node<String>> shells,LinkedList<String> Way){
+
         ArrayList<Edge<String>> nodeEdges = this.graph.allrelationNodes(Source);
         setShellValue(Source,nodeEdges,shells);
-        String maxShellName = getMaxShell(shells);
+        String minShellName = getMinShell(shells);
         
-        if(maxShellName.equals(" ")){
+        if(minShellName.equals(" ")){
             System.out.println("The way not exist");
             
         }
-        getShell(maxShellName,shells).setX( getShell( maxShellName,shells ).getY()  );
-        Way.add(maxShellName);
-        if (!maxShellName.equals(Target)){
+        getShell(minShellName,shells).setX( getShell( maxShellName,shells ).getY()  );
+        Way.add(minShellName);
+        if (!minShellName.equals(Target)){
           //  System.out.println(maxShellName);
             getBestWayAux(maxShellName,Target,shells,Way);           
         }   
