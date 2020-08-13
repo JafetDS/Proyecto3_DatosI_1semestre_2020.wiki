@@ -153,6 +153,113 @@ public Edge<e> getEdge(e Source, e Target){
         return null;  
     }
 `
+## Lista Simple
+
+Creamos una Lista simple, que es un conjunto de nodos colocados en una solo dirección, por lo tanto solo cuenta con head, y funciona como pila o sea, primero que entra, ultimo que sale. Se uso para varias funciones, ya que funcionan como arrays.
+
+### Nodo
+Cuenta con un nodo.
+`public class NodoListasimple<T> extends Nodo<T>{
+
+    private T data;
+    private NodoListasimple<T> next;
+
+    /**
+     * Constructor del Nodo vacio
+     */
+    public NodoListasimple(){
+        next=null;
+    }
+
+    /**
+     * Método del constructor del Nodo con un dato
+     * @param data
+     */
+    public NodoListasimple(T data){
+        this.next=null;
+        this.data=data;
+    }
+    
+    /**
+     * Método para obtener el dato almacenado en el Nodo
+     * @return
+     */
+    public T getData(){
+        return this.data;
+
+    }
+    
+    /**
+     * Método para establecer el nodo siguiente
+     * @param Next
+     */
+    public void setNext(NodoListasimple<T> Next){
+        this.next= Next;
+
+    }
+
+    @Override
+    public void setData(T data) {
+        this.data = data;
+    }
+
+    /**
+     * @return next
+     */
+    @Override
+    public NodoListasimple<T> getNext() {
+        return next;
+    }
+    
+}`
+
+### GetNodo
+`public NodoListasimple<T> getNodo(int pos){
+        NodoListasimple<T> aux=this.head;
+        int cont=0;
+        while(aux!=null){
+            if(cont==pos){
+                return aux;
+            }
+            aux=aux.getNext();
+            cont++;
+        }
+        return null;
+    }`
+
+### AddFirst
+`public void addFirst(T dato){
+        if (this.head==null){
+            this.head= new NodoListasimple<>(dato);
+        }
+        else{
+            NodoListasimple<T> temp= this.head;
+            this.head= new NodoListasimple<>(dato);
+            this.head.setNext(temp);
+        }
+        len++;
+    }`
+
+### Remove
+`public void remove(int pos){
+        if (pos==0){
+            removeFirst();
+        }
+        if (pos>len){
+            System.out.println("indice inexistente");
+            return;
+        }
+        int cont=1;
+        NodoListasimple<T> aux=this.head;
+        while (cont<pos){
+            cont++;
+            aux= aux.getNext();
+        }
+        if (aux.getNext().getNext() == null){
+            aux.setNext(null);
+        }
+        len--;
+    }`
 
 # Algoritmos: Dijktra
 El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que existe para llegar de un nodo A a un nodo B se puede implementar de muchas formas la forma implementada en esta ocasión es generando una Lista con nodos que poseen la información del peso actual (X)y el peso optimo  (Y)
