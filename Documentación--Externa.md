@@ -11,8 +11,9 @@ Por el lado del servidor el servidor debe guardar las rutas y usuarios en un arc
 
 ## Grafo
 
-Consiste en una serie de nodos conectados por Aristas o Edge que conectan dichos nodos las aristas representan la conección ente un nodo A y un nodo B y poseen un peso que representan el costo de pasar por esa ruta.
-El grafo esta implementado con 2 listas simples una que contine los nodos con la información y otra que contiene las aristas con el ID de los nodos corresponmdientes a su source (fuente) y su target (objetivo).
+Consiste en una serie de nodos conectados por Aristas o Edge que conectan dichos nodos las aristas representan la conexión ente un nodo A y un nodo B y poseen un peso que representan el costo de pasar por esa ruta.
+
+El grafo esta implementado con 2 listas simples una que contiene los nodos con la información y otra que contiene las aristas con el ID de los nodos correspondientes a su source (fuente) y su target (objetivo).
 
 ### Nodo:
 `
@@ -37,4 +38,115 @@ public class Node T {
     }
 }
 `
+###  Edge
 
+`
+public class Edge T {
+
+    private T source;   
+    private T target; 
+    private String ID;
+    private Integer cost;
+
+
+
+    public Edge(T source, T target, String ID, Integer cost) {
+        this.source = source;
+        this.target = target;
+        this.ID = ID;
+        this.cost = cost;
+    }
+}`
+
+### Grafo
+
+`
+public class Graph n,e {
+
+    private ListaSimple<Node<n>> nodeList;
+    private ListaSimple<Edge<e>> edgeList;
+
+    public Graph() {
+        this.nodeList = new ListaSimple<>();
+        this.edgeList = new ListaSimple<>();
+    }
+}
+    `
+
+Insertar Nodo:
+
+`    public void addNode(n data){
+
+        Node<n> node = new Node<>(data);
+        this.nodeList.addFirst(node);
+    }`
+
+Insertar Arista
+
+`    public void addEdge(e source,e target,String ID,Integer cost){
+
+        e source = source;
+        e target = edge;
+        if (this.ifExistEdge(source, target)||ifExistEdge(target, source)){ 
+            System.out.print("This edge already exists ");
+        }else{
+            Edge<e> edge = new Edge(source,target,ID,cost);
+            this.edgeList.addFirst(edge);
+        }
+        
+    }
+
+`
+Recuperar Nodo: Se toma un nodo recorriendo la lista y buscándolo por su ID o Nombre
+
+`    public Node<n> getNode(String ID){
+
+	NodoListasimple<Node<n>> aux= this.nodeList.getHead();
+        while(aux!=null){
+	    Node<n> node = aux.getData();	
+            if (node.getID().equals(ID)) {
+                return node;
+            }
+	    aux = aux.getNext();
+        }
+        return null;
+    }`
+
+Recuperar Arista : Se busca la Arista por su Su Source y Target
+
+`   
+public Edge<e> getEdge(e Source, e Target){
+	NodoListasimple<Edge<e>> aux= this.edgeList.getHead();
+        while(aux!=null){
+	    Edge<e> edge = aux.getData();
+            if (edge.getSource().equals(Source) && edge.getTarget().equals(Target)){
+                return edge;
+            }
+	    aux = aux.getNext();
+
+        }
+        System.out.print("The edge not exist");
+        return null;  
+    }
+`
+El algoritmo Dijkstra corresponde a la manera de encontrar la ruta mas corta que existe para llegar de un nodo A a un nodo B se puede implementar de muchas formas la forma implementada en esta ocasión es generando una Lista con nodos que poseen la información del peso actual y el peso optimo  s
+# Algoritmos: Dijktra
+Crea una lista 
+
+
+`    public void getBestWayAux(String Source,String Target,ArrayList<Node<String>> shells,LinkedList<String> Way){
+        ArrayList<Edge<String>> nodeEdges = this.graph.allrelationNodes(Source);
+        setShellValue(Source,nodeEdges,shells);
+        String maxShellName = getMaxShell(shells);
+        
+        if(maxShellName.equals(" ")){
+            System.out.println("The way not exist");
+            
+        }
+        getShell(maxShellName,shells).setX( getShell( maxShellName,shells ).getY()  );
+        Way.add(maxShellName);
+        if (!maxShellName.equals(Target)){
+          //  System.out.println(maxShellName);
+            getBestWayAux(maxShellName,Target,shells,Way);           
+        }   
+    }`
