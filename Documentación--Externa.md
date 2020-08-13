@@ -1,4 +1,28 @@
-# Breve descripción del problema.
+# Instituto Tecnológico de Costa Rica
+# Proyecto 3 de algoritmos y estructuras de datos I
+
+### Profesor:
+
+* Diego Noguera Mena
+
+### Especificaciones del proyecto: 
+
+* [Proyecto 3](https://tecdigital.tec.ac.cr/dotlrn/classes/IDC/CE1103/S-1-2020.CA.CE1103.1/file-storage/view/Proyectos%2FCE1103_-_Proyecto_%233_-_Railspot.pdf)
+
+### Estudiantes:
+
+* Jafet Dixon Solano
+* Kenneth Fuentes Martínez
+
+### WORKING PROGRESS
+
+* [Lucid Chart-Diagrama de clases](https://app.lucidchart.com/invitations/accept/2abd4f11-448c-4714-88a5-3e310cbdbd56)
+* [Jira-Planeamiento del proyecto](https://dixon.atlassian.net/secure/RapidBoard.jspa?rapidView=5&projectKey=P3&view=planning.nodetail&selectedIssue=P3-7&issueLimit=100)
+* [GitHub-Controlador de versiones](https://github.com/JafetDS/Proyecto3_DatosI_1semestre_2020)
+
+# Documentación Externa
+
+## **Breve descripción del problema.**
 
 En este proyecto se nos presenta como objetivo crear una aplicación para la compra y venta de boletos de tren, la cual sea capaz de simular las rutas entre cada estación por medio de una estructura de datos llamada Grafo (dicho grafo debe ser un grafo dirigido). Cada ruta posee un precio dependiendo del kilometraje de estación a estación en el caso de Existir una ruta que pasa por varias estaciones se debe sumar los precios.
 De la misma manera deberíamos ser aptos de poder visualizar este grafo creado en dicha aplicación por medio de una página web. Además, tenemos que implementar un REST API que conecte la aplicación web a un servidor para lograr conectar las funciones del programa con la aplicación.
@@ -7,7 +31,7 @@ También el administrador del sitio deberá ser capaz de visualizar los diferent
 Por el lado del servidor el servidor debe guardar las rutas y usuarios en un archivo JSON e implementar el grafo a partir de él , al comprar el boleto al usuario se le asigna la ruta mas corta entre estaciones a través del algoritmo Dijkstra.
 
 
-# Estructuras de Datos desarrolladas
+## **Estructuras de Datos desarrolladas.** 
 
 ## Grafo
 
